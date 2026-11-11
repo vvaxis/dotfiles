@@ -5,7 +5,7 @@ choice=$(printf "󰤄  SUSPEND\n󰍃  ABANDON SHIP\n󰐥  SHUTDOWN\n󰑐  REBOOT
 
 case "$choice" in
     *SUSPEND*)  systemctl suspend ;;
-    *ABANDON*)  hyprctl dispatch exit ;;
+    *ABANDON*)  hyprctl dispatch 'hl.dsp.exit()' ;;
     *SHUTDOWN*) shutdown now ;;
     *REBOOT*)   reboot ;;
 esac

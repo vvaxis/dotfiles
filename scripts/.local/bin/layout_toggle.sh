@@ -4,7 +4,7 @@
 CURRENT=$(hyprctl -j getoption input:kb_layout | jq -r '.str')
 
 if [ "$CURRENT" = "br" ]; then
-    hyprctl keyword input:kb_layout us
+    hyprctl eval 'hl.config({ input = { kb_layout = "us" } })'
 else
-    hyprctl keyword input:kb_layout br
+    hyprctl eval 'hl.config({ input = { kb_layout = "br" } })'
 fi

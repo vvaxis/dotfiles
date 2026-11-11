@@ -8,4 +8,5 @@ if ! hyprctl clients -j | grep -q "\"class\": \"$class\""; then
     "$@" &
     sleep 0.3
 fi
-hyprctl dispatch togglespecialworkspace "$ws"
+# Hyprland 0.57: dispatch agora recebe Lua
+hyprctl dispatch "hl.dsp.workspace.toggle_special(\"$ws\")"

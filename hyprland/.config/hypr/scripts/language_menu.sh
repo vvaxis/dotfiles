@@ -14,9 +14,9 @@ choice=$(echo -e "$options" | rofi -dmenu -i -p "Teclado" -theme '~/.config/rofi
 # Verifica qual foi escolhido e aplica o layout
 case "$choice" in
     "$option_br")
-        hyprctl keyword input:kb_layout br
+        hyprctl eval 'hl.config({ input = { kb_layout = "br" } })'
         ;;
     "$option_us")
-        hyprctl keyword input:kb_layout us
+        hyprctl eval 'hl.config({ input = { kb_layout = "us" } })'
         ;;
 esac
