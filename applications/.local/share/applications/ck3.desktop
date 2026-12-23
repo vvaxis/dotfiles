@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=CK3 (direct)
+Comment=Launch ck3.exe via Proton (no launcher)
+Exec=/home/vvaxis/.local/bin/ck3
+Icon=steam_icon_1158310
+Terminal=false
+Categories=Game;

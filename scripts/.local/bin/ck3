@@ -1,0 +1,18 @@
+#!/bin/bash
+# Launch Crusader Kings III straight from ck3.exe via Proton, skipping the
+# Steam game page and the Paradox launcher. Uses the same prefix and Proton
+# build Steam uses, so saves/settings/mods are shared.
+# Extra args are passed to the game (e.g. `ck3 -continuelastsave`).
+STEAM="$HOME/.local/share/Steam"
+GAME="$STEAM/steamapps/common/Crusader Kings III/binaries"
+PROTON="$STEAM/steamapps/common/Proton - Experimental/proton"
+
+export SteamAppId=1158310 SteamGameId=1158310
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM"
+export STEAM_COMPAT_DATA_PATH="$STEAM/steamapps/compatdata/1158310"
+
+# steam_api needs the Steam client running (achievements, ownership check).
+pgrep -x steam >/dev/null || { steam -silent >/dev/null 2>&1 & sleep 8; }
+
+cd "$GAME" || exit 1
+exec gamemoderun "$PROTON" waitforexitandrun ./ck3.exe "$@"
