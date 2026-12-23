@@ -1,0 +1,3 @@
+# Selecionar texto copia pro clipboard (Ctrl+V), nao so pra selecao primaria
+# (botao do meio), que e o padrao do zathura.
+set selection-clipboard clipboard
